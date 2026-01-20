@@ -3,18 +3,18 @@
 import pandas as pd
 from pathlib import Path
 
-# 1) Loads the existing CSV with MBFC_Bias blanks
+# load the CSV we already matched
 ROOT_DIR = Path(__file__).parent.parent
 input_csv = ROOT_DIR / "data" / "publisher_biases_mbfc.csv"
 
 print(f"📂 Loading publishers from: {input_csv.resolve()}")
 df = pd.read_csv(input_csv, dtype=str)
 
-# Ensures the MBFC_Bias column exists:
+# sanity check for the column
 if "MBFC_Bias" not in df.columns:
     raise KeyError("CSV does not have an 'MBFC_Bias' column.")
 
-# 2) Finds rows where MBFC_Bias is blank or NaN
+# find the rows missing a label
 is_blank = df["MBFC_Bias"].isna() | (df["MBFC_Bias"].str.strip() == "")
 missing_df = df[is_blank].copy()
 
@@ -24,13 +24,18 @@ if missing_df.empty:
 
 print(f"⚠️  Found {len(missing_df)} publishers with missing MBFC_Bias.\n")
 
-# Allowed set of MBFC labels:
+# allowed labels:
 allowed_labels = {
-    "Left", "Left-Center", "Least Biased", "Right-Center", "Right", 
-    "Questionable", "Pro-Science"
+    "Left",
+    "Left-Center",
+    "Least Biased",
+    "Right-Center",
+    "Right",
+    "Questionable",
+    "Pro-Science",
 }
 
-# 3) Loops through each missing‐bias row and prompt the user to enter one
+# prompt the user for each blank entry
 for idx, row in missing_df.iterrows():
     pub = row["Publisher"]
     cat = row["Category"]
@@ -44,23 +49,25 @@ for idx, row in missing_df.iterrows():
             print("   ✖️  You must type one of the allowed labels (cannot be blank).")
             continue
         if raw not in allowed_labels:
-            print(f"   ✖️  “{raw}” is not in the allowed list. Please choose exactly one of:")
+            print(
+                f"   ✖️  “{raw}” is not in the allowed list. Please choose exactly one of:"
+            )
             print("      ", ", ".join(sorted(allowed_labels)))
             continue
 
-        # If we get here, `raw` is valid:
+        # got a valid answer
         df.at[idx, "MBFC_Bias"] = raw
         break
 
-# 4) Shows how many remain blank (should be zero now)
+# show any leftovers (hopefully none)
 still_blank = (df["MBFC_Bias"].isna()) | (df["MBFC_Bias"].str.strip() == "")
 if still_blank.any():
     print("\n⚠️  WARNING: Some MBFC_Bias entries are still blank:")
-    print(df.loc[still_blank, ["Publisher","Category"]])
+    print(df.loc[still_blank, ["Publisher", "Category"]])
     print("\nPlease re-run the script to fill the remaining blanks.")
 else:
     print("\n✅ All missing MBFC_Bias entries have been filled by the user.")
 
-# 5) Saves the newly‐filled CSV (overwriting the original)
+# overwrite the file with the manual fills
 df.to_csv(input_csv, index=False, encoding="utf-8")
 print(f"\n✅  Updated CSV saved to:\n   {input_csv.resolve()}")

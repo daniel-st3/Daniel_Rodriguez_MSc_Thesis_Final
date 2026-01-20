@@ -13,11 +13,11 @@ from gnews import GNews
 root = Path(__file__).parent.parent
 cfg = yaml.safe_load(open(root / "config.yaml"))
 
-# ISO strings from config.yaml
+# grab the ISO date strings from config.yaml
 start_iso = cfg["date_range"]["start"]  # e.g. "2024-05-31"
 end_iso   = cfg["date_range"]["end"]    # e.g. "2025-05-31"
 
-# Converts to datetime objects
+# quick datetime helpers
 start_dt = datetime.fromisoformat(start_iso)
 end_dt   = datetime.fromisoformat(end_iso)
 
@@ -25,13 +25,11 @@ TICKERS = cfg["tickers"]
 RAW_DIR = root / cfg["paths"]["raw_news"]
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-# Pause 5 seconds between each Google‐News request
+# wait so Google News does not yell at us
 SLEEP_BETWEEN_QUERIES = 5
 
 
-# 2) INITIALIZE GNEWS CLIENT
-
-# We set an initial full‐range here. 
+# set up the client once
 google_news = GNews(
     language="en",
     country="US",
@@ -43,21 +41,16 @@ google_news = GNews(
 )
 
 
-# 3) WINDOWED FETCH (ALL ARTICLES) 
-
+# windowed fetch for a ticker
 def fetch_all_for_ticker(ticker: str):
-    """
-    Fetch *all* Google News articles for `ticker` between start_dt and end_dt
-    by slicing into 30-day windows (≤100 results each). Assign directly to
-    private attributes _start_date and _end_date to avoid setter warnings.
-    """
+    # brute force through 30-day windows because GNews caps the results
     all_articles = []
     window_start = start_dt
 
     while window_start <= end_dt:
         window_end = min(window_start + timedelta(days=30), end_dt)
 
-        # Directly override the private attributes:
+        # GNews wants dates on the object itself
         google_news._start_date = window_start
         google_news._end_date   = window_end
 
@@ -73,12 +66,10 @@ def fetch_all_for_ticker(ticker: str):
         all_articles.extend(subset)
         window_start = window_end + timedelta(days=1)
 
-    # Deduplicate by URL
+    # toss duplicate URLs
     unique = { art["url"]: art for art in all_articles }
     return list(unique.values())
 
-
-# 4) MAIN: LOOP TICKERS AND SAVE JSON
 
 def main():
     for ticker in TICKERS:

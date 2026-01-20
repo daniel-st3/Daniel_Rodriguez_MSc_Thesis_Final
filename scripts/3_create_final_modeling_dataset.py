@@ -1,107 +1,358 @@
+from pathlib import Path
 import pandas as pd
 import numpy as np
-from pathlib import Path
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
-def create_final_dataset():
-    """
-    Assembles the final, definitive dataset for modeling.
-    1. Starts with the corrected daily news features.
-    2. Engineers and merges daily retail sentiment features.
-    3. Engineers and merges stock market technical indicators.
-    4. Creates lagged and rolling features.
-    5. Saves the final dataset ready for modeling.
-    """
-    print("--- Step 3: Creating Final, Corrected Modeling Dataset ---")
 
-    # --- Configuration ---
-    NEWS_FEATURES_PATH = Path("data/2_daily_features_corrected.csv")
-    RETAIL_DATA_PATH = Path("data/raw_reddit_data.csv")
-    PRICE_DATA_PATH = Path("data/daily_prices.csv")
-    OUTPUT_PATH = Path("data/3_final_modeling_dataset.csv")
+# ----------------------------
+# Helpers
+# ----------------------------
+def _to_date(s):
+    """Parse anything into a normalized datetime (00:00:00)."""
+    return pd.to_datetime(s, errors="coerce").dt.normalize()
 
-    # --- 1. Loaded Corrected Daily News Features ---
-    if not NEWS_FEATURES_PATH.exists():
-        print(f"Error: Core features file not found at {NEWS_FEATURES_PATH}")
-        return
-    df_base = pd.read_csv(NEWS_FEATURES_PATH)
-    df_base['date'] = pd.to_datetime(df_base['date'])
-    print("Loaded corrected daily news features.")
 
-    # --- 2. Engineered and Merge Retail Sentiment ---
-    if not RETAIL_DATA_PATH.exists():
-        print(f"Warning: Raw Reddit data not found at {RETAIL_DATA_PATH}. Skipping retail features.")
-        df_merged = df_base
+def _clean_ticker(s):
+    return s.astype(str).str.upper().str.strip()
+
+
+def _safe_numeric(df, cols):
+    for c in cols:
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
+    return df
+
+
+def _compute_rsi(prices: pd.DataFrame, window: int = 14) -> pd.Series:
+    """Classic RSI (simple rolling mean)."""
+    delta = prices.groupby("ticker")["adj_close"].diff()
+    gain = delta.clip(lower=0)
+    loss = (-delta).clip(lower=0)
+
+    avg_gain = gain.groupby(prices["ticker"]).transform(
+        lambda x: x.rolling(window, min_periods=window).mean()
+    )
+    avg_loss = loss.groupby(prices["ticker"]).transform(
+        lambda x: x.rolling(window, min_periods=window).mean()
+    )
+
+    rs = avg_gain / (avg_loss + 1e-12)
+    rsi = 100 - (100 / (1 + rs))
+    return rsi
+
+
+def _compute_macd(prices: pd.DataFrame, span_fast=12, span_slow=26, span_signal=9):
+    """MACD + signal line (EMA-based)."""
+    exp1 = prices.groupby("ticker")["adj_close"].transform(
+        lambda x: x.ewm(span=span_fast, adjust=False).mean()
+    )
+    exp2 = prices.groupby("ticker")["adj_close"].transform(
+        lambda x: x.ewm(span=span_slow, adjust=False).mean()
+    )
+    macd = exp1 - exp2
+    macd_signal = macd.groupby(prices["ticker"]).transform(
+        lambda x: x.ewm(span=span_signal, adjust=False).mean()
+    )
+    return macd, macd_signal
+
+
+def _print_feature_sanity(df, label):
+    print(f"\nRetail feature sanity check ({label}):")
+    for c in ["retail_sentiment", "n_retail_posts"]:
+        if c not in df.columns:
+            print(f"  {c}: MISSING")
+            continue
+        s = pd.to_numeric(df[c], errors="coerce")
+        nun = int(s.nunique(dropna=True))
+        mean = float(s.mean(skipna=True)) if len(s) else np.nan
+        pct0 = float((s == 0).mean()) if len(s) else np.nan
+        print(f"  {c}: nunique={nun} mean={mean:.6f} pct_zero={pct0:.3f}")
+
+
+# ----------------------------
+# Main
+# ----------------------------
+def main():
+    ROOT = Path(__file__).resolve().parents[1]
+    DATA_DIR = ROOT / "data"
+
+    PRICE_PATH = DATA_DIR / "daily_prices.csv"
+    NEWS_PATH = DATA_DIR / "2_daily_features_corrected.csv"
+    REDDIT_DAILY_PATH = DATA_DIR / "2b_reddit_daily_features.csv"
+    OUT_PATH = DATA_DIR / "3_final_modeling_dataset.csv"
+
+    print("--- Step 3: Creating Final Modeling Dataset (prices + news + reddit) ---")
+    print(f"Project root: {ROOT}")
+
+    # ----------------------------
+    # Load prices
+    # ----------------------------
+    if not PRICE_PATH.exists():
+        raise FileNotFoundError(f"Missing: {PRICE_PATH}")
+
+    prices = pd.read_csv(PRICE_PATH)
+
+    if "date" not in prices.columns or "ticker" not in prices.columns:
+        raise ValueError(
+            f"daily_prices.csv must have date + ticker. Found: {list(prices.columns)}"
+        )
+
+    # support different close names
+    if "adj_close" not in prices.columns:
+        for cand in ["Adj Close", "close", "Close", "adjclose"]:
+            if cand in prices.columns:
+                prices = prices.rename(columns={cand: "adj_close"})
+                break
+
+    if "adj_close" not in prices.columns:
+        raise ValueError(
+            f"daily_prices.csv missing adj_close. Found: {list(prices.columns)}"
+        )
+
+    prices["date"] = _to_date(prices["date"])
+    prices["ticker"] = _clean_ticker(prices["ticker"])
+    prices["adj_close"] = pd.to_numeric(prices["adj_close"], errors="coerce")
+
+    bad = (
+        prices["date"].isna()
+        | prices["ticker"].isna()
+        | (prices["ticker"] == "")
+        | prices["adj_close"].isna()
+    )
+    n_bad = int(bad.sum())
+    if n_bad:
+        print(f"WARNING: price file has invalid rows={n_bad}. Dropping them.")
+        prices = prices[~bad].copy()
+
+    prices = prices.sort_values(["ticker", "date"]).reset_index(drop=True)
+
+    print(
+        f"Loaded prices: rows={len(prices)} tickers={prices['ticker'].nunique()} "
+        f"range={prices['date'].min()}->{prices['date'].max()}"
+    )
+
+    # ----------------------------
+    # Compute technicals + target
+    # ----------------------------
+    print("Computing RSI/MACD + target...")
+    prices["rsi"] = _compute_rsi(prices, window=14)
+    prices["macd"], prices["macd_signal"] = _compute_macd(prices)
+
+    prices["target_up"] = (
+        prices.groupby("ticker")["adj_close"].shift(-1) > prices["adj_close"]
+    ).astype(float)
+
+    # drop last row per ticker (no next-day target)
+    prices = prices.dropna(subset=["target_up"]).copy()
+    prices["target_up"] = prices["target_up"].astype(int)
+
+    # drop early rows without RSI history
+    prices = prices.dropna(subset=["rsi"]).copy()
+
+    # base dataset starts from trading days
+    base = prices[
+        ["date", "ticker", "adj_close", "rsi", "macd", "macd_signal", "target_up"]
+    ].copy()
+
+    # ----------------------------
+    # Load news (optional)
+    # ----------------------------
+    if not NEWS_PATH.exists():
+        print(f"WARNING: missing news file: {NEWS_PATH}. Filling news features with 0.")
+        base["avg_bias"] = 0.0
+        base["disp_bias"] = 0.0
+        base["avg_sentiment"] = 0.0
+        base["n_articles"] = 0.0
     else:
-        print("Processing and merging retail sentiment features...")
-        df_retail_raw = pd.read_csv(RETAIL_DATA_PATH)
-        analyzer = SentimentIntensityAnalyzer()
-        df_retail_raw['full_text'] = df_retail_raw['title'].astype(str) + " " + df_retail_raw['selftext'].fillna('').astype(str)
-        df_retail_raw['vader_compound'] = df_retail_raw['full_text'].apply(lambda text: analyzer.polarity_scores(text)['compound'])
-        df_retail_raw['date'] = pd.to_datetime(df_retail_raw['created_utc']).dt.date
-        df_retail_raw['date'] = pd.to_datetime(df_retail_raw['date'])
-        
-        daily_retail = df_retail_raw.groupby(['date', 'ticker_mentioned']).agg(
-            retail_sentiment=('vader_compound', 'mean'),
-            n_retail_posts=('vader_compound', 'count')
-        ).reset_index().rename(columns={'ticker_mentioned': 'ticker'})
-        
-        df_merged = pd.merge(df_base, daily_retail, on=['date', 'ticker'], how='left')
-        df_merged[['retail_sentiment', 'n_retail_posts']] = df_merged[['retail_sentiment', 'n_retail_posts']].fillna(0)
-    
-    # --- 3. Engineered and Merged Technical Indicators ---
-    if not PRICE_DATA_PATH.exists():
-        print(f"Error: Price data not found at {PRICE_DATA_PATH}. Cannot add technical indicators.")
-        return
-    
-    print("Processing and merging stock price and technical indicators...")
-    df_prices = pd.read_csv(PRICE_DATA_PATH)
-    df_prices['date'] = pd.to_datetime(df_prices['date'])
-    
-    # First, merged the prices into main dataframe
-    df_final = pd.merge(df_merged, df_prices, on=['date', 'ticker'], how='inner') # Inner join to ensure we have prices for every row
-    df_final = df_final.sort_values(by=['date', 'ticker'])
+        news = pd.read_csv(NEWS_PATH)
 
-    # Now calculated technical indicators on the merged dataframe
-    delta = df_final.groupby('ticker')['adj_close'].transform(lambda x: x.diff(1))
-    gain, loss = delta.where(delta > 0, 0), -delta.where(delta < 0, 0)
-    avg_gain = gain.groupby(df_final['ticker']).transform(lambda x: x.rolling(window=14).mean())
-    avg_loss = loss.groupby(df_final['ticker']).transform(lambda x: x.rolling(window=14).mean())
-    rs = avg_gain / avg_loss
-    df_final['rsi'] = 100 - (100 / (1 + rs))
-    
-    exp1 = df_final.groupby('ticker')['adj_close'].transform(lambda x: x.ewm(span=12, adjust=False).mean())
-    exp2 = df_final.groupby('ticker')['adj_close'].transform(lambda x: x.ewm(span=26, adjust=False).mean())
-    df_final['macd'] = exp1 - exp2
-    df_final['macd_signal'] = df_final.groupby('ticker')['macd'].transform(lambda x: x.ewm(span=9, adjust=False).mean())
-    
-    # --- 4. Creatd Target Variable, Lags, and Rolling Features ---
-    print("Creating target variable, lags, and rolling features...")
-    df_final['target_up'] = (df_final.groupby('ticker')['adj_close'].shift(-1) > df_final['adj_close']).astype(int)
+        if "date" not in news.columns or "ticker" not in news.columns:
+            raise ValueError(
+                f"News file must have date+ticker. Found: {list(news.columns)}"
+            )
 
-    feature_cols = [
-        'avg_sentiment', 'avg_bias', 'disp_bias', 'n_articles',
-        'retail_sentiment', 'n_retail_posts', 'rsi', 'macd', 'macd_signal'
+        news["date"] = _to_date(news["date"])
+        news["ticker"] = _clean_ticker(news["ticker"])
+
+        for c in ["avg_bias", "disp_bias", "avg_sentiment", "n_articles"]:
+            if c not in news.columns:
+                news[c] = 0.0
+
+        news = _safe_numeric(
+            news, ["avg_bias", "disp_bias", "avg_sentiment", "n_articles"]
+        )
+        news = news[
+            ["date", "ticker", "avg_bias", "disp_bias", "avg_sentiment", "n_articles"]
+        ].copy()
+
+        base = base.merge(news, on=["date", "ticker"], how="left")
+        base[["avg_bias", "disp_bias", "avg_sentiment", "n_articles"]] = base[
+            ["avg_bias", "disp_bias", "avg_sentiment", "n_articles"]
+        ].fillna(0.0)
+
+        print(f"Loaded news: rows={len(news)} cols={len(news.columns)}")
+
+    # ----------------------------
+    # Load reddit daily + map to trading day
+    # ----------------------------
+    base["retail_sentiment"] = 0.0
+    base["n_retail_posts"] = 0.0
+
+    if not REDDIT_DAILY_PATH.exists():
+        print(
+            f"WARNING: missing reddit daily file: {REDDIT_DAILY_PATH}. Retail features remain 0."
+        )
+    else:
+        reddit = pd.read_csv(REDDIT_DAILY_PATH)
+
+        required = {"date", "ticker", "retail_sentiment", "n_retail_posts"}
+        missing = required - set(reddit.columns)
+        if missing:
+            raise ValueError(
+                f"Reddit daily file missing columns: {missing}. Found: {list(reddit.columns)}"
+            )
+
+        reddit["date"] = _to_date(reddit["date"])
+        reddit["ticker"] = _clean_ticker(reddit["ticker"])
+        reddit = _safe_numeric(reddit, ["retail_sentiment", "n_retail_posts"])
+        reddit = reddit.dropna(subset=["date", "ticker"]).copy()
+
+        print(
+            f"Loaded reddit daily: rows={len(reddit)} tickers={reddit['ticker'].nunique()} "
+            f"range={reddit['date'].min()}->{reddit['date'].max()}"
+        )
+
+        # trading calendar (from base)
+        calendar = base[["date", "ticker"]].copy()
+        calendar = calendar.rename(columns={"date": "trade_date"})
+        calendar["trade_date"] = pd.to_datetime(calendar["trade_date"]).dt.normalize()
+        calendar["ticker"] = _clean_ticker(calendar["ticker"])
+
+        # ---------------------------------------------------------
+        # CRITICAL FIX:
+        # merge_asof requires the 'on' key to be globally sorted.
+        # So we sort by [on_key, by_key], NOT [by_key, on_key].
+        # ---------------------------------------------------------
+        left = reddit[["date", "ticker", "retail_sentiment", "n_retail_posts"]].copy()
+        right = calendar[["trade_date", "ticker"]].copy()
+
+        left = left.sort_values(["date", "ticker"], kind="mergesort").reset_index(
+            drop=True
+        )
+        right = right.sort_values(
+            ["trade_date", "ticker"], kind="mergesort"
+        ).reset_index(drop=True)
+
+        # small debug checks (helps if anything weird happens)
+        if not left["date"].is_monotonic_increasing:
+            print(
+                "WARNING: left['date'] is not globally sorted (should not happen after sort)."
+            )
+        if not right["trade_date"].is_monotonic_increasing:
+            print(
+                "WARNING: right['trade_date'] is not globally sorted (should not happen after sort)."
+            )
+
+        mapped = pd.merge_asof(
+            left,
+            right,
+            left_on="date",
+            right_on="trade_date",
+            by="ticker",
+            direction="forward",  # map reddit day -> next trading day
+            tolerance=pd.Timedelta("7D"),
+            allow_exact_matches=True,
+        )
+
+        n_mapped = int(mapped["trade_date"].notna().sum())
+        print(f"Reddit rows mapped to trading days: {n_mapped}")
+
+        if n_mapped == 0:
+            print(
+                "WARNING: Reddit exists, but NONE mapped to trading days within tolerance."
+            )
+        else:
+            mapped = mapped.dropna(subset=["trade_date"]).copy()
+
+            mapped_agg = (
+                mapped.groupby(["trade_date", "ticker"], as_index=False)
+                .agg(
+                    retail_sentiment=("retail_sentiment", "mean"),
+                    n_retail_posts=("n_retail_posts", "sum"),
+                )
+                .rename(columns={"trade_date": "date"})
+            )
+
+            mapped_agg["date"] = pd.to_datetime(mapped_agg["date"]).dt.normalize()
+            mapped_agg["ticker"] = _clean_ticker(mapped_agg["ticker"])
+
+            base = base.merge(
+                mapped_agg, on=["date", "ticker"], how="left", suffixes=("", "_r")
+            )
+
+            base["retail_sentiment"] = base.get("retail_sentiment_r", 0.0).fillna(0.0)
+            base["n_retail_posts"] = base.get("n_retail_posts_r", 0.0).fillna(0.0)
+
+            if "retail_sentiment_r" in base.columns:
+                base.drop(columns=["retail_sentiment_r"], inplace=True)
+            if "n_retail_posts_r" in base.columns:
+                base.drop(columns=["n_retail_posts_r"], inplace=True)
+
+            nz = base[base["n_retail_posts"] > 0].copy()
+            print(f"Trading days with reddit posts mapped: {len(nz)}")
+            if len(nz):
+                print("Sample mapped retail rows:")
+                print(
+                    nz[["date", "ticker", "n_retail_posts", "retail_sentiment"]]
+                    .head(10)
+                    .to_string(index=False)
+                )
+
+    _print_feature_sanity(base, "FINAL DATASET")
+
+    # ----------------------------
+    # Final cleanup + save
+    # ----------------------------
+    base = _safe_numeric(
+        base,
+        [
+            "avg_bias",
+            "disp_bias",
+            "avg_sentiment",
+            "n_articles",
+            "retail_sentiment",
+            "n_retail_posts",
+            "rsi",
+            "macd",
+            "macd_signal",
+            "adj_close",
+        ],
+    )
+
+    cols = [
+        "date",
+        "ticker",
+        "adj_close",
+        "rsi",
+        "macd",
+        "macd_signal",
+        "target_up",
+        "avg_bias",
+        "disp_bias",
+        "avg_sentiment",
+        "n_articles",
+        "retail_sentiment",
+        "n_retail_posts",
     ]
-    for col in feature_cols:
-        if col in df_final.columns:
-            df_final[f'{col}_roll3'] = df_final.groupby('ticker')[col].transform(lambda x: x.rolling(window=3, min_periods=1).mean())
-            df_final[f'{col}_lag1'] = df_final.groupby('ticker')[col].transform(lambda x: x.shift(1))
+    base = base[[c for c in cols if c in base.columns]].copy()
+    base = base.sort_values(["date", "ticker"]).reset_index(drop=True)
 
-    # Cleaned up NaNs created by a lack of future price, or by indicator/lag calculations
-    df_final = df_final.dropna(subset=['target_up'])
-    df_final = df_final.fillna(0)
-    print("Final feature engineering complete.")
+    base.to_csv(OUT_PATH, index=False, encoding="utf-8")
 
-    # --- 5. Saved the Final Dataset ---
-    df_final.to_csv(OUTPUT_PATH, index=False, encoding='utf-8')
-
-    print(f"\n--- Success! ---")
-    print(f"The final, definitive modeling dataset has been saved to: {OUTPUT_PATH}")
-    print(f"This file contains {len(df_final.columns)} total columns (features + identifiers + target).")
-    print("\nPreview of the final dataset:")
-    print(df_final.head())
+    print("\n--- Success ---")
+    print(f"Saved: {OUT_PATH}")
+    print(f"Rows: {len(base)} | Cols: {len(base.columns)}")
+    print(base.head(5).to_string(index=False))
 
 
 if __name__ == "__main__":
-    create_final_dataset()
+    main()

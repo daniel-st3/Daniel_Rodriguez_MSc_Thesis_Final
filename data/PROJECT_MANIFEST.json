@@ -1,0 +1,657 @@
+{
+  "root": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs",
+  "paths_exist": {
+    "data": true,
+    "scripts": true,
+    "plots/final_thesis_plots": true
+  },
+  "all_data_files": [
+    {
+      "name": "1_articles_filtered_and_enriched.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/1_articles_filtered_and_enriched.csv",
+      "bytes": 4912119,
+      "sha256": "ed4e916fe1000f4094a7fcfd9b7adefe344f98b258bd0f33989326847314e1d7"
+    },
+    {
+      "name": "2_daily_features_corrected.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/2_daily_features_corrected.csv",
+      "bytes": 118884,
+      "sha256": "a22c1f887a1224ba0a29d59125da44be480aa3d80e316b5d3348ecbee283746c"
+    },
+    {
+      "name": "2a_reddit_enriched_with_sentiment.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/2a_reddit_enriched_with_sentiment.csv",
+      "bytes": 4849690,
+      "sha256": "dd278e4bc922af3a5a0694e6681d974571aa2e3472ffb38df261f3ef5c7c854f"
+    },
+    {
+      "name": "2b_reddit_daily_features.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/2b_reddit_daily_features.csv",
+      "bytes": 46465,
+      "sha256": "6e3c40979df6ea5d857a3fe3e21d7a4936fc3b0c198cd449e9f72cd40441abb6"
+    },
+    {
+      "name": "3_final_modeling_dataset.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/3_final_modeling_dataset.csv",
+      "bytes": 336285,
+      "sha256": "ce306dd2d26756e3cf45dea82e7ca92c3f75cf6d9dcfde6868c781134d31ad2f"
+    },
+    {
+      "name": "4_logreg_coefficients_enhanced.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/4_logreg_coefficients_enhanced.csv",
+      "bytes": 697,
+      "sha256": "c6dd7b75157c9c4b38e74cb27080fa3bf8e3f9a2f7e9d2403d0bce85bd26fc4f"
+    },
+    {
+      "name": "PROJECT_MANIFEST.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/PROJECT_MANIFEST.json",
+      "bytes": 28487,
+      "sha256": "43b4f5e97deed7430f42b62e3e7dde044d330938ab527fc3a425304b61815aaa"
+    },
+    {
+      "name": "bias_group_accuracy_daily.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/bias_group_accuracy_daily.csv",
+      "bytes": 200656,
+      "sha256": "2d6fbf29faf80cf0d4bf3c29a45323bb6e87ec479dd7787eb8ea4ad4b54b6d65"
+    },
+    {
+      "name": "bias_group_accuracy_pairwise.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/bias_group_accuracy_pairwise.csv",
+      "bytes": 630,
+      "sha256": "149726fd9ae6021148a38bf6aa3f2fcc1eedf6f9ac3f7abc890e8ea4da42d5db"
+    },
+    {
+      "name": "bias_group_accuracy_summary.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/bias_group_accuracy_summary.csv",
+      "bytes": 769,
+      "sha256": "5bd4a3b7c20b1718d9a2d32896b0887c00ff177856b93e3790458b6536eca949"
+    },
+    {
+      "name": "bias_retail_linkage_models.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/bias_retail_linkage_models.csv",
+      "bytes": 16500,
+      "sha256": "ca64a32d071ee9b1af284e2f554cd958e777d661af98e4af7b891d60fcf9a74c"
+    },
+    {
+      "name": "bias_retail_linkage_models_latex.txt",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/bias_retail_linkage_models_latex.txt",
+      "bytes": 12502,
+      "sha256": "b5983d131c30b07c4a675efad9c2dd364815e97aad7a452dc492c9aceb1f32ed"
+    },
+    {
+      "name": "daily_prices.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/daily_prices.csv",
+      "bytes": 92656,
+      "sha256": "ead3b7fe2548c96d32684a37ea04d44b8e4e262ed0f83a9fea42fb4898def50a"
+    },
+    {
+      "name": "merged_news_prices.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/features/merged_news_prices.csv",
+      "bytes": 5047634,
+      "sha256": "81bc7b5994210c5ea4f921bb7b233e1497f0f268be715dcc7803e5987ca8f088"
+    },
+    {
+      "name": "news_bias_features.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/features/news_bias_features.csv",
+      "bytes": 5446449,
+      "sha256": "373543125552e5d64088b745ce4aa6f2063472ad25af571599751c7095a953fa"
+    },
+    {
+      "name": "final_publisher_categories.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/final_publisher_categories.csv",
+      "bytes": 12342,
+      "sha256": "ff53d01742c7e3b065677216f2e47a5def67d44880e923157dba688ce99e985b"
+    },
+    {
+      "name": "interaction_model_comparison.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/interaction_model_comparison.csv",
+      "bytes": 287,
+      "sha256": "8085466951c522decd2b678724cfa1a709968578e8b64370cd954d88525c6700"
+    },
+    {
+      "name": "interaction_model_comparison_folds.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/interaction_model_comparison_folds.csv",
+      "bytes": 1278,
+      "sha256": "2ae8c697eaa7b2641c569d373bef7c9ede4c45d23096cb66e3668c5da05d9766"
+    },
+    {
+      "name": "interaction_significance_tests.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/interaction_significance_tests.csv",
+      "bytes": 467,
+      "sha256": "2e45fbc2744ddf8c294423e145dcde42feb727f23ace70a51a3e3dbdb6df6073"
+    },
+    {
+      "name": "logreg_coefficients_interactions.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/logreg_coefficients_interactions.csv",
+      "bytes": 625,
+      "sha256": "b5dc9f8baf9a803f381e756dd2ed4258a8f6f47874dde8556e5a87e1151d17ab"
+    },
+    {
+      "name": "mbfc_ratings.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/mbfc_ratings.json",
+      "bytes": 3157662,
+      "sha256": "381a1a77bffd7a4e1161e406635899c619b8b0a90af42f8499c20015d25ebaf6"
+    },
+    {
+      "name": "model_comparison_results.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/model_comparison_results.csv",
+      "bytes": 2714,
+      "sha256": "0e958b1bc3a4cf0a024100f6cd10e349065f57dbf9bf777d6d495fabaea6c1af"
+    },
+    {
+      "name": "model_comparison_results_folds.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/model_comparison_results_folds.csv",
+      "bytes": 14790,
+      "sha256": "0184bfe519919f973d507ff2ff9b56b199eff7be677449a9155ae1c043a097c9"
+    },
+    {
+      "name": "model_oof_predictions.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/model_oof_predictions.csv",
+      "bytes": 1691052,
+      "sha256": "a95cff5c178d90e8c6ca15c3e3c184606619d7535c5673e527b60362d4d02134"
+    },
+    {
+      "name": "naive_baselines_results.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/naive_baselines_results.csv",
+      "bytes": 772,
+      "sha256": "089126c944c075223559be0c676bad307500100ff6e3e6b7ddb4ee32a70f6750"
+    },
+    {
+      "name": "naive_baselines_results_folds.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/naive_baselines_results_folds.csv",
+      "bytes": 3519,
+      "sha256": "b64a0f9c644591390ba0f425fa22ef7a516a8930a8b51f583b1e3a609ee028c5"
+    },
+    {
+      "name": "AAPL_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/AAPL_2024-05-31_2025-05-31.json",
+      "bytes": 709266,
+      "sha256": "430dffa796cb511ac02aee13008609e6b7c82aae2d83a215ddb3a7d97daab4de"
+    },
+    {
+      "name": "AMZN_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/AMZN_2024-05-31_2025-05-31.json",
+      "bytes": 829823,
+      "sha256": "988e3c0b71255fdf549384fd982b00a912b8af9f140c5a9747304c4819eae180"
+    },
+    {
+      "name": "AVGO_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/AVGO_2024-05-31_2025-05-31.json",
+      "bytes": 579113,
+      "sha256": "4e22ba842bf7f49c4d432ff2b13f4b2fb90b57d9298bb1def0b26afb138fb7be"
+    },
+    {
+      "name": "GOOGL_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/GOOGL_2024-05-31_2025-05-31.json",
+      "bytes": 592880,
+      "sha256": "a0539c4d7e63da68ad94ac2c7c1f569eb8481934bbb962bec88ef30efc4e0d63"
+    },
+    {
+      "name": "GOOG_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/GOOG_2024-05-31_2025-05-31.json",
+      "bytes": 555171,
+      "sha256": "811c35196ab43dfe57985c281ca5226c7224f3f428eef52bef983a745dd00185"
+    },
+    {
+      "name": "META_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/META_2024-05-31_2025-05-31.json",
+      "bytes": 842481,
+      "sha256": "9a05a00bd7903242b679af3c9fa4c48f74fe255abd729970829df9507593cf4d"
+    },
+    {
+      "name": "MSFT_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/MSFT_2024-05-31_2025-05-31.json",
+      "bytes": 697409,
+      "sha256": "908770278d655061273e61fe98337a8beef5e822b2c06945b765afbb95ddbd9b"
+    },
+    {
+      "name": "NFLX_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/NFLX_2024-05-31_2025-05-31.json",
+      "bytes": 484515,
+      "sha256": "28f7cc9d619ce673c73902d12eccd3893a19a6aa4fab7196789ead2ed912797e"
+    },
+    {
+      "name": "NVDA_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/NVDA_2024-05-31_2025-05-31.json",
+      "bytes": 809196,
+      "sha256": "2449dd8d9b27abd7ad576cd3cec095325c6593c0e3c29c5e7aaec6e10ccca91b"
+    },
+    {
+      "name": "TSLA_2024-05-31_2025-05-31.json",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/news_raw/TSLA_2024-05-31_2025-05-31.json",
+      "bytes": 756920,
+      "sha256": "293b7e6bbcf3b5d1ab2cbe9fca2e4c9bd452f03203f60d6b8b295e74779f8bcf"
+    },
+    {
+      "name": "publisher_article_counts.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/publisher_article_counts.csv",
+      "bytes": 9639,
+      "sha256": "291ce96cf1859dfcfa3b2b4e4e8a22110e05e0dd8bac47fb94341cb2fd704ff1"
+    },
+    {
+      "name": "publisher_biases_complete.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/publisher_biases_complete.csv",
+      "bytes": 20129,
+      "sha256": "343d694f77115d5bc23bcc84c5e67154c2e516de5473607a43601d770abb0dd4"
+    },
+    {
+      "name": "raw_reddit_data.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/raw_reddit_data.csv",
+      "bytes": 4882369,
+      "sha256": "14a20da3b44a62c176e0fafb8784ab61d192345dc7aca700decbd3d07ae68c4c"
+    },
+    {
+      "name": "results_table_latex.txt",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/results_table_latex.txt",
+      "bytes": 689,
+      "sha256": "15288249698c2d2ad94436984d58ef9d2fc0452f224616e341908abbd3694e98"
+    },
+    {
+      "name": "results_vs_baselines.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/results_vs_baselines.csv",
+      "bytes": 2901,
+      "sha256": "091977f854a102ab4b4b717039d514bceac46a5c66c789625f0cdb07b4cc0a69"
+    },
+    {
+      "name": "results_vs_persistence.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/results_vs_persistence.csv",
+      "bytes": 3026,
+      "sha256": "24aae2cfce903dfd7f76a06609cb0bc81d763dd34cd9fc4e4e9198463016be9a"
+    },
+    {
+      "name": "significance_tests_metrics.csv",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/data/significance_tests_metrics.csv",
+      "bytes": 9025,
+      "sha256": "e0a84a9b98065be409e62e1989d950bfa78ca983ab15b63a3bd76d33d3a7ff16"
+    }
+  ],
+  "all_scripts": [
+    {
+      "name": "00_make_manifest.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/00_make_manifest.py",
+      "bytes": 4094,
+      "sha256": "b66432222896279b157f0a3a5470abaf9882d796be23555203d6dd6b421f2066"
+    },
+    {
+      "name": "10_interaction_effect_prediction.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/10_interaction_effect_prediction.py",
+      "bytes": 9046,
+      "sha256": "8e760599d0037bb8bc1322ee727200aa2c9ce7cf75fa3bfbd152f02786f9ec9a"
+    },
+    {
+      "name": "13_bias_group_accuracy_test.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/13_bias_group_accuracy_test.py",
+      "bytes": 15952,
+      "sha256": "72c21fbe96a28bacfbf9e367044c7499761fe991c3d74c20dacc9dc36baf9507"
+    },
+    {
+      "name": "1_build_master_articles.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/1_build_master_articles.py",
+      "bytes": 3275,
+      "sha256": "55946c809c7c589a3e21c06e6c99a4104ae2a16542f5397230ed1676822346cf"
+    },
+    {
+      "name": "1_extend_prices_yfinance.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/1_extend_prices_yfinance.py",
+      "bytes": 6460,
+      "sha256": "3763b62117b266c7e4161154f946e1fb86c554e4d4e62fac9ed8100b97a1c8fd"
+    },
+    {
+      "name": "2_engineer_daily_features.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/2_engineer_daily_features.py",
+      "bytes": 2467,
+      "sha256": "2647fde9ec34379264eec9916499f09d236b0bc30c9447afc646a5848182f62e"
+    },
+    {
+      "name": "2a_enrich_reddit_with_sentiment.pY",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/2a_enrich_reddit_with_sentiment.pY",
+      "bytes": 3318,
+      "sha256": "682c965b8facaff88c1a652eb081b327a2cc268300379e7deaa8ac3579b7148e"
+    },
+    {
+      "name": "2b_build_reddit_daily_features.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/2b_build_reddit_daily_features.py",
+      "bytes": 1837,
+      "sha256": "7c8734366abd30d5399364f610ea451b90523c17dda397ac2bb6c17e1460e352"
+    },
+    {
+      "name": "3_create_final_modeling_dataset.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/3_create_final_modeling_dataset.py",
+      "bytes": 12312,
+      "sha256": "cc76ecdd63dbbdcbaccf78869588e1629af52c6141d004563b791b62ad3fb49e"
+    },
+    {
+      "name": "4_run_final_model_comparison.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/4_run_final_model_comparison.py",
+      "bytes": 10267,
+      "sha256": "074f6597ebe5ce99747d2fc10e619a40ed853bbbb3548e24642d270db64eaa67"
+    },
+    {
+      "name": "5_thesis_extra_analysis.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/5_thesis_extra_analysis.py",
+      "bytes": 6499,
+      "sha256": "90aeb4eb080fbcdc83570280619cb98b5f3f925f8a461382913a5bfc1f12505b"
+    },
+    {
+      "name": "5_tune_final_model.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/5_tune_final_model.py",
+      "bytes": 3750,
+      "sha256": "7a46f59a33214d71a6012bd67bac1c380446d2b7afcbd949fc5c19e4024a9a66"
+    },
+    {
+      "name": "6_run_naive_baselines.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/6_run_naive_baselines.py",
+      "bytes": 7015,
+      "sha256": "1f3795f6b72bba01350d9e7a720d43c9fa2193248cb2aa03b748ee51a79d6925"
+    },
+    {
+      "name": "7_significance_tests.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/7_significance_tests.py",
+      "bytes": 3058,
+      "sha256": "1c61b7640e7bf1f5c5e61af33d76e74248ea6447553aa9c537dfc96953389847"
+    },
+    {
+      "name": "8_build_results_artifacts.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/8_build_results_artifacts.py",
+      "bytes": 7740,
+      "sha256": "2e0a886a9a33d95f8de4f63e4a1dc185f5e3bb76a350a6cfdc1fbbdbab0d584b"
+    },
+    {
+      "name": "9_bias_retail_linkage.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/9_bias_retail_linkage.py",
+      "bytes": 11852,
+      "sha256": "f9ca68dc50214ff3819229eb00181c0133e033c4fc5c15429f27a73aafdb459a"
+    },
+    {
+      "name": "check_retail_sentiment.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/check_retail_sentiment.py",
+      "bytes": 617,
+      "sha256": "b995911c9a3977ce80413aac5180e051145c753f31c24d19aeb3a86d72631595"
+    },
+    {
+      "name": "fetch_and_format_prices.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/fetch_and_format_prices.py",
+      "bytes": 2373,
+      "sha256": "0c2c3d99eb1b623bd874fd2a4a38977eb305a8f158c9c54a5eff1da29ea81015"
+    },
+    {
+      "name": "fetch_mbfc_biases.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/fetch_mbfc_biases.py",
+      "bytes": 5247,
+      "sha256": "92fcbf6017033dddde739fdaefdcd512871c1afd0bd6543e83e4e92aedf5ae72"
+    },
+    {
+      "name": "fetch_reddit_data_official.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/fetch_reddit_data_official.py",
+      "bytes": 8171,
+      "sha256": "b258a09aef9f09af72a4ad8bdde2374600402061d63f0b25500b7d5ab511fe62"
+    },
+    {
+      "name": "fill_missing_mbfc.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/fill_missing_mbfc.py",
+      "bytes": 2317,
+      "sha256": "81a1c0fc46d26b68605a08de0e5888af5b7c98d89d02f991f4685c8157b13cb2"
+    },
+    {
+      "name": "final_eda.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/final_eda.py",
+      "bytes": 20015,
+      "sha256": "c790cdd329567738bf93097ea15f0189d82f0a8a268aabfdffb6e418ebddbddf"
+    },
+    {
+      "name": "find_unmatched_publishers.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/find_unmatched_publishers.py",
+      "bytes": 1432,
+      "sha256": "f1a3719af0d5e5bec98bc7810d28593ea897ee3f1c8bc6c65ee0fcfb3ecb5881"
+    },
+    {
+      "name": "merge_features_with_prices.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/merge_features_with_prices.py",
+      "bytes": 2712,
+      "sha256": "338e4d09c986ff098bc56ba90fe33bde0e0b1fd93ebd9085ca7eef3c23331bb7"
+    },
+    {
+      "name": "merge_unmatched_publishers.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/merge_unmatched_publishers.py",
+      "bytes": 1600,
+      "sha256": "99453e818d41bdb714a224618b2af3e35b1339e54a678be0b6123bb32e151d1d"
+    },
+    {
+      "name": "plot_feature_importance.py",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/scripts/plot_feature_importance.py",
+      "bytes": 1645,
+      "sha256": "e88a5779096e813698aeaffff71a29b5f602794a66447b439ed076f9883ea925"
+    }
+  ],
+  "all_plots": [
+    {
+      "name": "10_models_vs_baselines.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/10_models_vs_baselines.png",
+      "bytes": 126967
+    },
+    {
+      "name": "11_bias_retail_linkage_coeffs.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/11_bias_retail_linkage_coeffs.png",
+      "bytes": 137560
+    },
+    {
+      "name": "12_interaction_coefficients.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/12_interaction_coefficients.png",
+      "bytes": 80373
+    },
+    {
+      "name": "13_bias_group_accuracy_summary.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/13_bias_group_accuracy_summary.png",
+      "bytes": 63880
+    },
+    {
+      "name": "1_bias_distribution.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/1_bias_distribution.png",
+      "bytes": 148212
+    },
+    {
+      "name": "1_corrected_bias_distribution.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/1_corrected_bias_distribution.png",
+      "bytes": 137305
+    },
+    {
+      "name": "1_full_bias_distribution.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/1_full_bias_distribution.png",
+      "bytes": 177109
+    },
+    {
+      "name": "2_sentiment_by_bias.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/2_sentiment_by_bias.png",
+      "bytes": 145053
+    },
+    {
+      "name": "3_weekly_volume_by_bias.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/3_weekly_volume_by_bias.png",
+      "bytes": 646117
+    },
+    {
+      "name": "4_feature_correlation_heatmap.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/4_feature_correlation_heatmap.png",
+      "bytes": 418066
+    },
+    {
+      "name": "6_daily_bias_vs_sentiment.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/6_daily_bias_vs_sentiment.png",
+      "bytes": 768783
+    },
+    {
+      "name": "7_dispersion_vs_volume.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/7_dispersion_vs_volume.png",
+      "bytes": 375064
+    },
+    {
+      "name": "8_final_model_performance_radar.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/8_final_model_performance_radar.png",
+      "bytes": 385145
+    },
+    {
+      "name": "9_feature_importance.png",
+      "path": "/Users/danielstevenrodriguezsandoval/Desktop/kedge business school/thesis/thesis_project_dsrs/plots/final_thesis_plots/9_feature_importance.png",
+      "bytes": 135177
+    }
+  ],
+  "key_csv_profiles": {
+    "model_comparison_results.csv": {
+      "exists": true,
+      "rows": 12,
+      "cols": 12,
+      "columns": [
+        "model",
+        "feature_set",
+        "accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "auc",
+        "balanced_accuracy",
+        "f1_macro",
+        "pr_auc",
+        "f1_std",
+        "f1_macro_std"
+      ]
+    },
+    "model_comparison_results_folds.csv": {
+      "exists": true,
+      "rows": 60,
+      "cols": 16,
+      "columns": [
+        "accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "balanced_accuracy",
+        "f1_macro",
+        "f1_down",
+        "f1_up",
+        "auc",
+        "pr_auc",
+        "model",
+        "feature_set",
+        "fold",
+        "n_train",
+        "n_test",
+        "pos_rate_test"
+      ]
+    },
+    "naive_baselines_results.csv": {
+      "exists": true,
+      "rows": 5,
+      "cols": 9,
+      "columns": [
+        "baseline",
+        "accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "f1_macro",
+        "balanced_accuracy",
+        "auc",
+        "pr_auc"
+      ]
+    },
+    "naive_baselines_results_folds.csv": {
+      "exists": true,
+      "rows": 25,
+      "cols": 10,
+      "columns": [
+        "baseline",
+        "fold",
+        "accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "f1_macro",
+        "balanced_accuracy",
+        "auc",
+        "pr_auc"
+      ]
+    },
+    "interaction_model_comparison.csv": {
+      "exists": true,
+      "rows": 2,
+      "cols": 6,
+      "columns": [
+        "spec",
+        "f1",
+        "f1_macro",
+        "balanced_accuracy",
+        "auc",
+        "pr_auc"
+      ]
+    },
+    "interaction_significance_tests.csv": {
+      "exists": true,
+      "rows": 5,
+      "cols": 6,
+      "columns": [
+        "metric",
+        "mean_delta",
+        "ci_low",
+        "ci_high",
+        "bootstrap_p",
+        "n_folds"
+      ]
+    },
+    "bias_retail_linkage_models.csv": {
+      "exists": true,
+      "rows": 91,
+      "cols": 10,
+      "columns": [
+        "term",
+        "coef",
+        "se",
+        "p_value",
+        "ci_low",
+        "ci_high",
+        "model_name",
+        "depvar",
+        "nobs",
+        "r2"
+      ]
+    },
+    "bias_group_accuracy_summary.csv": {
+      "exists": true,
+      "rows": 4,
+      "cols": 10,
+      "columns": [
+        "bias_group_3",
+        "n_obs",
+        "avg_articles_per_obs",
+        "accuracy",
+        "acc_ci_low",
+        "acc_ci_high",
+        "balanced_accuracy",
+        "auc",
+        "pr_auc",
+        "target_up_rate"
+      ]
+    },
+    "bias_group_accuracy_pairwise.csv": {
+      "exists": true,
+      "rows": 6,
+      "cols": 8,
+      "columns": [
+        "group_a",
+        "group_b",
+        "mean_delta_accuracy",
+        "ci_low",
+        "ci_high",
+        "bootstrap_p",
+        "n_a",
+        "n_b"
+      ]
+    }
+  },
+  "key_plot_exists": {
+    "8_final_model_performance_radar.png": true,
+    "10_models_vs_baselines.png": true,
+    "11_bias_retail_linkage_coeffs.png": true,
+    "12_interaction_coefficients.png": true,
+    "13_bias_group_accuracy_summary.png": true
+  }
+}

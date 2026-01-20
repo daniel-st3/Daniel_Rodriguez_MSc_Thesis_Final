@@ -7,37 +7,29 @@ import pandas as pd
 from pathlib import Path
 from urllib.parse import urlparse
 
-
-# 1) Configuration: adjust these paths if your folder structure is different
-
-ROOT = Path(__file__).parent.parent         
+# Path configuration under data/.
+ROOT = Path(__file__).parent.parent
 CSV_INPUT = ROOT / "data" / "final_publisher_categories.csv"
-MBFC_JSON  = ROOT / "data" / "mbfc_ratings.json"
+MBFC_JSON = ROOT / "data" / "mbfc_ratings.json"
 CSV_OUTPUT = ROOT / "data" / "publisher_biases_mbfc.csv"
 
 
-# 2) RapidAPI credentials 
+# RapidAPI credentials (replace with your own token before running)
 
 RAPIDAPI_HOST = "media-bias-fact-check-ratings-api2.p.rapidapi.com"
-RAPIDAPI_KEY  = "b74fd346f7msh0a60e077acbab79p195718jsnf3e87f419693"
+RAPIDAPI_KEY = "b74fd346f7msh0a60e077acbab79p195718jsnf3e87f419693"
 
-
-# 3) Step 1: pull down the entire MBFC database (1 API call)
 
 def fetch_all_mbfc():
-    """Fetches all MBFC ratings via RapidAPI and writes to mbfc_ratings.json."""
+    # Fetch MBFC ratings and cache locally.
     print("↪ Fetching all MBFC ratings from RapidAPI…")
     url = f"https://{RAPIDAPI_HOST}/fetch-data"
-    headers = {
-        "X-RapidAPI-Key": RAPIDAPI_KEY,
-        "X-RapidAPI-Host": RAPIDAPI_HOST
-    }
+    headers = {"X-RapidAPI-Key": RAPIDAPI_KEY, "X-RapidAPI-Host": RAPIDAPI_HOST}
     response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
 
-    # Response may contain a UTF-8 BOM at the very start.
+    # Strip BOM if present in API response.
     raw_text = response.text
-    # If there's a leading BOM (u'\ufeff'), removes it:
     if raw_text.startswith("\ufeff"):
         raw_text = raw_text.lstrip("\ufeff")
 
@@ -56,29 +48,24 @@ def fetch_all_mbfc():
     return data
 
 
-# 4) Step 2: build lookup tables for fast matching
-
 def build_mbfc_lookups(mbfc_data):
-    """
-    Given the list of MBFC entries, build two dicts:
-      1) name_lookup[source_name_lower] = bias
-      2) url_lookup[domain] = bias
-    """
+    # Build lookup tables by name and domain.
     name_lookup = {}
-    url_lookup  = {}
+    url_lookup = {}
 
     for entry in mbfc_data:
         source_name = entry.get("Source", "").strip()
-        source_url  = entry.get("Source URL", "").strip().lower()
-        bias_label  = entry.get("Bias", "").strip()
+        source_url = entry.get("Source URL", "").strip().lower()
+        bias_label = entry.get("Bias", "").strip()
 
         if source_name:
             name_lookup[source_name.lower()] = bias_label
 
-        # Extract just the domain (e.g., "nytimes.com", "washingtonpost.com")
+        # pull just the domain (nytimes.com, washingtonpost.com, etc.)
         if source_url:
-            # If MBFC provided only a bare domain, use that; else parse out the domain from a full URL.
-            candidate = source_url if source_url.startswith("http") else f"https://{source_url}"
+            candidate = (
+                source_url if source_url.startswith("http") else f"https://{source_url}"
+            )
             parsed = urlparse(candidate)
             domain = parsed.netloc.lower().lstrip("www.")
             if domain:
@@ -89,27 +76,23 @@ def build_mbfc_lookups(mbfc_data):
     return name_lookup, url_lookup
 
 
-# 5) Step 3: loads final_publisher_categories.csv and attempts to match
-
 def match_publishers_with_mbfc(name_lookup, url_lookup):
-    """
-    Loads final_publisher_categories.csv, filters to A/B/E (you said you only care about those),
-    and then tries to match each publisher to an MBFC bias. Writes out publisher_biases_mbfc.csv
-    with a new column 'MBFC_Bias'.  Any unmatched rows remain blank.
-    """
+    # Match publishers to MBFC bias labels.
     df = pd.read_csv(CSV_INPUT, dtype=str)
     print(f"Loaded {len(df):,} total publishers from {CSV_INPUT.name}")
 
     # Filter only Category A, B, or E:
-    df_filtered = df[df["Category"].isin(["A","B","E"])].copy()
-    print(f"Filtering to Categories A/B/E → {len(df_filtered):,} publishers to attempt matching")
+    df_filtered = df[df["Category"].isin(["A", "B", "E"])].copy()
+    print(
+        f"Filtering to Categories A/B/E → {len(df_filtered):,} publishers to attempt matching"
+    )
 
     # Prepare a column to hold the matched bias label (if found)
     df_filtered["MBFC_Bias"] = ""
 
     matched_by_name = 0
-    matched_by_url  = 0
-    unmatched       = 0
+    matched_by_url = 0
+    unmatched = 0
 
     for idx, row in df_filtered.iterrows():
         pub = row["Publisher"].strip()
@@ -121,7 +104,7 @@ def match_publishers_with_mbfc(name_lookup, url_lookup):
             matched_by_name += 1
             continue
 
-        # 2) Try matching via domain substring
+        # 2) domain fuzziness
         found = False
         for domain, bias in url_lookup.items():
             # If the domain appears inside the publisher name OR vice versa
@@ -134,7 +117,7 @@ def match_publishers_with_mbfc(name_lookup, url_lookup):
         if found:
             continue
 
-        # 3) If neither name nor domain matched:
+        # 3) mark as unmatched for manual review.
         unmatched += 1
         df_filtered.at[idx, "MBFC_Bias"] = ""  # leave blank for manual fill later
 
@@ -151,6 +134,7 @@ def match_publishers_with_mbfc(name_lookup, url_lookup):
 
 # 6) Orchestrate everything
 
+
 def main():
     # (a) Fetch MBFC JSON if it doesn’t already exist, else load from disk
     if not MBFC_JSON.exists():
@@ -166,8 +150,11 @@ def main():
     # (c) Match your A/B/E publishers to MBFC biases
     df_result = match_publishers_with_mbfc(name_lookup, url_lookup)
 
-    print("✅ Done. Inspect `publisher_biases_mbfc.csv` in the data/ folder.\n"
-          "   Any MBFC_Bias that remains blank will need a manual lookup on MBFC’s site or AllSides.")
+    print(
+        "✅ Done. Inspect `publisher_biases_mbfc.csv` in the data/ folder.\n"
+        "   Any MBFC_Bias that remains blank will need a manual lookup on MBFC’s site or AllSides."
+    )
+
 
 if __name__ == "__main__":
     main()

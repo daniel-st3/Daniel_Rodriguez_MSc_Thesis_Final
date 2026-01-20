@@ -1,0 +1,108 @@
+Bias ↔ Retail Sentiment Linkage Models (FE + clustered SE)
+==========================================================
+
+[A_same_day_active] Depvar: retail_sent_active
+       model_name             depvar               term      coef       se       p_value    ci_low   ci_high  nobs       r2
+A_same_day_active retail_sent_active          Intercept  0.561298 0.020232 2.149104e-169  0.521643  0.600953  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.AMZN] -0.023805 0.005092  2.944904e-06 -0.033786 -0.013824  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.AVGO] -0.085191 0.002404 5.732051e-275 -0.089903 -0.080478  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.GOOG] -0.152502 0.008425  3.061028e-73 -0.169014 -0.135991  1341 0.019667
+A_same_day_active retail_sent_active C(ticker)[T.GOOGL]  0.007854 0.004550  8.430393e-02 -0.001063  0.016771  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.META] -0.032719 0.007689  2.090287e-05 -0.047790 -0.017648  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.MSFT] -0.018510 0.002683  5.213410e-12 -0.023767 -0.013252  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.NFLX] -0.129150 0.005347 6.696790e-129 -0.139629 -0.118670  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.NVDA]  0.028166 0.004798  4.354474e-09  0.018762  0.037571  1341 0.019667
+A_same_day_active retail_sent_active  C(ticker)[T.TSLA] -0.125474 0.006147  1.322509e-92 -0.137522 -0.113425  1341 0.019667
+A_same_day_active retail_sent_active        C(dow)[T.1] -0.069713 0.037443  6.262164e-02 -0.143100  0.003673  1341 0.019667
+A_same_day_active retail_sent_active        C(dow)[T.2] -0.063299 0.039678  1.106470e-01 -0.141067  0.014470  1341 0.019667
+A_same_day_active retail_sent_active        C(dow)[T.3] -0.076777 0.037349  3.981415e-02 -0.149980 -0.003575  1341 0.019667
+A_same_day_active retail_sent_active        C(dow)[T.4] -0.066874 0.063711  2.938837e-01 -0.191746  0.057998  1341 0.019667
+A_same_day_active retail_sent_active           avg_bias  0.024362 0.028292  3.891908e-01 -0.031090  0.079814  1341 0.019667
+A_same_day_active retail_sent_active          disp_bias  0.036674 0.033754  2.772600e-01 -0.029483  0.102831  1341 0.019667
+A_same_day_active retail_sent_active      avg_sentiment -0.029140 0.091435  7.499543e-01 -0.208349  0.150069  1341 0.019667
+A_same_day_active retail_sent_active       log_articles  0.009808 0.021945  6.549382e-01 -0.033204  0.052820  1341 0.019667
+
+[B_lag1_active] Depvar: retail_sent_active
+   model_name             depvar               term      coef       se       p_value    ci_low   ci_high  nobs       r2
+B_lag1_active retail_sent_active          Intercept  0.546048 0.023646 5.443604e-118  0.499703  0.592392  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.AMZN] -0.025144 0.003258  1.183329e-14 -0.031529 -0.018759  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.AVGO] -0.089723 0.002994 2.471166e-197 -0.095591 -0.083855  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.GOOG] -0.143328 0.005377 1.508005e-156 -0.153867 -0.132790  1333 0.024452
+B_lag1_active retail_sent_active C(ticker)[T.GOOGL]  0.003336 0.004564  4.648258e-01 -0.005610  0.012282  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.META] -0.030693 0.007934  1.095722e-04 -0.046244 -0.015142  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.MSFT] -0.024779 0.003098  1.251599e-15 -0.030850 -0.018708  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.NFLX] -0.139913 0.003137  0.000000e+00 -0.146061 -0.133764  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.NVDA]  0.034243 0.002028  5.782118e-64  0.030268  0.038218  1333 0.024452
+B_lag1_active retail_sent_active  C(ticker)[T.TSLA] -0.127502 0.008160  4.957750e-55 -0.143496 -0.111508  1333 0.024452
+B_lag1_active retail_sent_active        C(dow)[T.1] -0.070958 0.036714  5.326949e-02 -0.142915  0.001000  1333 0.024452
+B_lag1_active retail_sent_active        C(dow)[T.2] -0.056423 0.035193  1.088804e-01 -0.125400  0.012554  1333 0.024452
+B_lag1_active retail_sent_active        C(dow)[T.3] -0.078875 0.036455  3.049483e-02 -0.150326 -0.007424  1333 0.024452
+B_lag1_active retail_sent_active        C(dow)[T.4] -0.070248 0.062848  2.636754e-01 -0.193427  0.052931  1333 0.024452
+B_lag1_active retail_sent_active      avg_bias_lag1 -0.018521 0.027942  5.074345e-01 -0.073286  0.036244  1333 0.024452
+B_lag1_active retail_sent_active     disp_bias_lag1  0.042172 0.025672  1.004394e-01 -0.008144  0.092488  1333 0.024452
+B_lag1_active retail_sent_active avg_sentiment_lag1  0.212200 0.049026  1.502310e-05  0.116111  0.308288  1333 0.024452
+B_lag1_active retail_sent_active  log_articles_lag1 -0.000323 0.014211  9.818703e-01 -0.028176  0.027530  1333 0.024452
+
+[C_AR1_plus_lag1_bias] Depvar: retail_sent_active
+          model_name             depvar                    term      coef       se       p_value    ci_low   ci_high  nobs       r2
+C_AR1_plus_lag1_bias retail_sent_active               Intercept  0.498228 0.038270  9.560884e-39  0.423221  0.573235   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.AMZN] -0.004022 0.003203  2.091598e-01 -0.010299  0.002255   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.AVGO] -0.141658 0.004830 4.493805e-189 -0.151125 -0.132191   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.GOOG] -0.122496 0.010731  3.513408e-30 -0.143528 -0.101464   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active      C(ticker)[T.GOOGL]  0.037708 0.005701  3.732665e-11  0.026534  0.048882   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.META] -0.065775 0.006448  1.967251e-24 -0.078413 -0.053137   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.MSFT]  0.021023 0.003926  8.546380e-08  0.013329  0.028717   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.NFLX]  0.010707 0.004552  1.867878e-02  0.001784  0.019630   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.NVDA]  0.047662 0.004554  1.231816e-25  0.038736  0.056587   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       C(ticker)[T.TSLA] -0.146483 0.010585  1.494914e-43 -0.167229 -0.125736   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active             C(dow)[T.1] -0.049991 0.045144  2.681362e-01 -0.138471  0.038490   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active             C(dow)[T.2] -0.042221 0.042057  3.154235e-01 -0.124652  0.040209   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active             C(dow)[T.3] -0.086341 0.035477  1.494437e-02 -0.155875 -0.016808   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active             C(dow)[T.4] -0.024862 0.066353  7.078921e-01 -0.154911  0.105188   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active retail_sent_active_lag1  0.067801 0.051113  1.846790e-01 -0.032379  0.167980   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active           avg_bias_lag1 -0.000872 0.026957  9.741978e-01 -0.053708  0.051964   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active          disp_bias_lag1  0.082137 0.028514  3.968900e-03  0.026251  0.138022   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active      avg_sentiment_lag1  0.211871 0.060459  4.576883e-04  0.093373  0.330368   905 0.043305
+C_AR1_plus_lag1_bias retail_sent_active       log_articles_lag1 -0.013258 0.011750  2.591773e-01 -0.036289  0.009772   905 0.043305
+
+[D_bias_to_activity_log_posts] Depvar: log_posts
+                  model_name    depvar               term      coef       se       p_value    ci_low   ci_high  nobs       r2
+D_bias_to_activity_log_posts log_posts          Intercept  1.274894 0.047768 6.253266e-157  1.181271  1.368517  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.AMZN] -0.443102 0.008967  0.000000e+00 -0.460676 -0.425528  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.AVGO] -0.629728 0.008292  0.000000e+00 -0.645980 -0.613476  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.GOOG] -0.650381 0.009671  0.000000e+00 -0.669336 -0.631427  2560 0.158854
+D_bias_to_activity_log_posts log_posts C(ticker)[T.GOOGL] -0.554101 0.004927  0.000000e+00 -0.563758 -0.544444  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.META] -0.546588 0.005554  0.000000e+00 -0.557474 -0.535702  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.MSFT] -0.618659 0.003809  0.000000e+00 -0.626125 -0.611193  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.NFLX] -0.905070 0.011556  0.000000e+00 -0.927720 -0.882420  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.NVDA] -0.621018 0.002543  0.000000e+00 -0.626002 -0.616033  2560 0.158854
+D_bias_to_activity_log_posts log_posts  C(ticker)[T.TSLA] -0.340182 0.008408  0.000000e+00 -0.356662 -0.323702  2560 0.158854
+D_bias_to_activity_log_posts log_posts        C(dow)[T.1] -0.266642 0.052367  3.547829e-07 -0.369280 -0.164003  2560 0.158854
+D_bias_to_activity_log_posts log_posts        C(dow)[T.2] -0.258903 0.049036  1.292775e-07 -0.355011 -0.162794  2560 0.158854
+D_bias_to_activity_log_posts log_posts        C(dow)[T.3] -0.259979 0.051623  4.751836e-07 -0.361160 -0.158799  2560 0.158854
+D_bias_to_activity_log_posts log_posts        C(dow)[T.4] -0.264770 0.056426  2.701130e-06 -0.375363 -0.154177  2560 0.158854
+D_bias_to_activity_log_posts log_posts      avg_bias_lag1  0.049699 0.026496  6.069524e-02 -0.002232  0.101630  2560 0.158854
+D_bias_to_activity_log_posts log_posts     disp_bias_lag1 -0.021990 0.050711  6.645526e-01 -0.121382  0.077402  2560 0.158854
+D_bias_to_activity_log_posts log_posts avg_sentiment_lag1 -0.085532 0.087474  3.281726e-01 -0.256978  0.085914  2560 0.158854
+D_bias_to_activity_log_posts log_posts  log_articles_lag1  0.040693 0.032754  2.141040e-01 -0.023505  0.104890  2560 0.158854
+
+[E_reverse_sent_to_bias_disp] Depvar: disp_bias
+                 model_name    depvar                    term      coef       se       p_value    ci_low   ci_high  nobs       r2
+E_reverse_sent_to_bias_disp disp_bias               Intercept  0.042649 0.034430  2.154498e-01 -0.024832  0.110130  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.AMZN] -0.016814 0.003724  6.348135e-06 -0.024113 -0.009514  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.AVGO] -0.083550 0.003929 2.434346e-100 -0.091251 -0.075849  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.GOOG] -0.029017 0.003850  4.796059e-14 -0.036562 -0.021471  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias      C(ticker)[T.GOOGL] -0.005234 0.003223  1.043548e-01 -0.011551  0.001082  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.META] -0.000857 0.003925  8.271943e-01 -0.008550  0.006836  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.MSFT] -0.033788 0.002641  1.812848e-37 -0.038965 -0.028611  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.NFLX]  0.052577 0.004470  6.087579e-32  0.043816  0.061338  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.NVDA] -0.073764 0.002905 3.006240e-142 -0.079457 -0.068070  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       C(ticker)[T.TSLA] -0.019445 0.004320  6.759093e-06 -0.027911 -0.010978  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias             C(dow)[T.1]  0.050832 0.031279  1.041411e-01 -0.010474  0.112137  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias             C(dow)[T.2]  0.032673 0.039577  4.090504e-01 -0.044896  0.110243  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias             C(dow)[T.3]  0.030164 0.038708  4.358195e-01 -0.045702  0.106030  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias             C(dow)[T.4] -0.013246 0.022617  5.580978e-01 -0.057574  0.031082  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias          disp_bias_lag1 -0.004974 0.032805  8.794854e-01 -0.069270  0.059322  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias retail_sent_active_lag1 -0.009280 0.023569  6.937597e-01 -0.055475  0.036914  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias      avg_sentiment_lag1 -0.053400 0.051907  3.035852e-01 -0.155135  0.048335  1332 0.118839
+E_reverse_sent_to_bias_disp disp_bias       log_articles_lag1  0.147765 0.016567  4.689128e-19  0.115295  0.180236  1332 0.118839

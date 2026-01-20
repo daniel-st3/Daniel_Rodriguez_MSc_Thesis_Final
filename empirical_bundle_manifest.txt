@@ -1,0 +1,12 @@
+empirical_bundle/data/1_articles_filtered_and_enriched.csv
+empirical_bundle/data/3_final_modeling_dataset.csv
+empirical_bundle/data/feature_importance_coefficients.csv
+empirical_bundle/data/final_publisher_categories.csv
+empirical_bundle/data/model_comparison_results.csv
+empirical_bundle/data/publisher_biases_complete.csv
+empirical_bundle/data/significance_tests_metrics.csv
+empirical_bundle/plots/final_thesis_plots/0_bias_label_counts_cleaned.csv
+empirical_bundle/plots/final_thesis_plots/1_corrected_bias_distribution.png
+empirical_bundle/plots/final_thesis_plots/2_sentiment_by_bias.png
+empirical_bundle/plots/final_thesis_plots/3_weekly_volume_by_bias.png
+empirical_bundle/plots/final_thesis_plots/4_feature_correlation_heatmap.png
